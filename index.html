@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-app="ai-learning-guide">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI &amp; Agent Automation — Learning Path</title>
+    <meta
+      name="description"
+      content="A personalized, progress-tracked path from Claude fundamentals to automating a .NET dev loop with AI agents."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Apply saved theme before first paint to avoid a flash. Vanilla, no deps. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("lg-theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.dataset.theme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-row">
+          <div class="brand">
+            <h1>AI &amp; Agent Automation</h1>
+            <p class="tagline">
+              From Claude fundamentals to an autonomous .NET dev loop — orchestrator → worker,
+              draft → audit → code → PR → <code>dotnet test</code> → fix.
+            </p>
+          </div>
+          <button id="theme-toggle" class="theme-toggle" type="button">🌙 Dark</button>
+        </div>
+
+        <div class="overall">
+          <div class="overall-text">
+            <span id="overall-label" class="overall-label">Loading…</span>
+            <span id="overall-sub" class="overall-sub"></span>
+          </div>
+          <div
+            id="overall-bar"
+            class="bar bar-lg"
+            role="progressbar"
+            aria-label="Overall progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="overall-fill" class="bar-fill"></div>
+          </div>
+        </div>
+
+        <div id="filters" class="filters" aria-label="Filter resources"></div>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <div id="error" class="error-banner" role="alert" hidden></div>
+
+      <p id="loading" class="loading">Loading your learning path…</p>
+
+      <div id="app" hidden>
+        <div id="modules" class="modules"></div>
+        <p id="empty-state" class="empty-state" hidden>
+          No resources match the current filters. Try resetting Status, Type, or Difficulty to
+          “All”.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Stored locally in your browser (IndexedDB) — your done-state and notes stay on this
+        machine. Links open official primary sources in a new tab.
+      </p>
+    </footer>
+
+    <!-- Classic scripts, loaded in order so the page works from file:// without a bundler. -->
+    <script src="seed.js"></script>
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
